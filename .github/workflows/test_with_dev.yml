@@ -16,3 +16,25 @@ jobs:
     with:
       ufbt-version: prerelease
       sdk-channel: dev
+
+  tag-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+      - name: Tag version
+        run: |
+          git config --global user.email "you@example.com"
+          git config --global user.name "Your Name"
+          git tag v0.0.1
+          git push origin v0.0.1
+  create-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+      - name: Create PR
+        run: |
+          git checkout -b my-feature
+          git push -u origin my-feature
+          gh pr create --base dev --head my-feature --title "Run action tests" --body "Trigger CI"
